@@ -22,6 +22,13 @@ export const dictionary = {
       { value: "3.690", label: "contribuições no GitHub em 2026" },
       { value: "IA no produto e na rotina", label: "IA generativa nos produtos e no fluxo de desenvolvimento do time" },
     ],
+    contributions: {
+      allTime: "contribuições no GitHub desde",
+      cellLabel: "contribuições em",
+      less: "Menos",
+      more: "Mais",
+      updated: "Atualizado em",
+    },
     highlights: {
       eyebrow: "Em foco",
       title: "Destaques",
@@ -123,6 +130,13 @@ export const dictionary = {
       { value: "3,690", label: "GitHub contributions in 2026" },
       { value: "AI in product and routine", label: "generative AI in products and in the team's development flow" },
     ],
+    contributions: {
+      allTime: "GitHub contributions since",
+      cellLabel: "contributions on",
+      less: "Less",
+      more: "More",
+      updated: "Updated on",
+    },
     highlights: {
       eyebrow: "In focus",
       title: "Highlights",

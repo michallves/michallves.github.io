@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 import { SocialLinks } from "@/components/SocialLinks";
 import { Sections } from "@/components/Sections";
+import { useContributions } from "@/lib/contributions";
 import { dictionary, type Locale } from "@/lib/dictionary";
 
 const STORAGE_KEY = "portfolio-locale";
@@ -24,6 +25,16 @@ export function Portfolio() {
   const heroRef = useRef<HTMLElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const text = dictionary[locale];
+  const contributions = useContributions();
+  const numberFormat = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
+  const facts = text.facts.map((fact, index) =>
+    index === 1 && contributions
+      ? {
+          value: numberFormat.format(contributions.total),
+          label: `${text.contributions.allTime} ${contributions.years[0].year}`,
+        }
+      : fact,
+  );
 
   useEffect(() => {
     let saved: string | null = null;
@@ -157,7 +168,7 @@ export function Portfolio() {
             </div>
 
             <ul className="hero-facts">
-              {text.facts.map((fact) => (
+              {facts.map((fact) => (
                 <li key={fact.value}>
                   <strong>{fact.value}</strong>
                   <span>{fact.label}</span>
@@ -167,7 +178,7 @@ export function Portfolio() {
           </div>
         </section>
 
-        <Sections text={text} locale={locale} />
+        <Sections text={text} locale={locale} contributions={contributions} />
       </main>
     </>
   );
