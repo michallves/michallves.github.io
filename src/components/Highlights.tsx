@@ -64,6 +64,11 @@ export function Highlights({ text, locale }: HighlightsProps) {
               </p>
               <h3>{item.title[locale]}</h3>
               <p>{item.text[locale]}</p>
+              {item.liveUrl ? (
+                <a className="highlight-live" href={item.liveUrl} target="_blank" rel="noreferrer">
+                  {copy.viewLive}
+                </a>
+              ) : null}
               {item.url ? (
                 <a className="highlight-link" href={item.url} target="_blank" rel="noreferrer">
                   {copy.viewOn} {item.source}

@@ -37,6 +37,7 @@ export const dictionary = {
       filterLabel: "Filtrar destaques por tipo",
       all: "Todos",
       viewOn: "Ver no",
+      viewLive: "Ver em produção",
       kinds: { talk: "Palestra", project: "Projeto", workflow: "Fluxo", post: "Post" },
     },
     dossier: {
@@ -147,6 +148,7 @@ export const dictionary = {
       filterLabel: "Filter highlights by type",
       all: "All",
       viewOn: "View on",
+      viewLive: "View live",
       kinds: { talk: "Talk", project: "Project", workflow: "Workflow", post: "Post" },
     },
     dossier: {
