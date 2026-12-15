@@ -25,7 +25,6 @@ export function Highlights({ text, locale }: HighlightsProps) {
       <header className="section-header reveal">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2>{copy.title}</h2>
-        <span className="saber-rule" aria-hidden="true" />
       </header>
 
       <div className="highlight-filters" role="group" aria-label={copy.filterLabel}>
