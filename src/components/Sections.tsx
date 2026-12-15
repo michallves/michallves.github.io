@@ -14,7 +14,6 @@ function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
     <header className="section-header reveal">
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
-      <span className="saber-rule" aria-hidden="true" />
     </header>
   );
 }
@@ -149,7 +148,6 @@ export function Sections({ text, locale }: SectionsProps) {
       <section id="linha-do-tempo" className="section section--panel">
         <SectionHeader eyebrow={timeline.eyebrow} title={timeline.title} />
         <ol className="timeline">
-          <span className="timeline-blade" aria-hidden="true" />
           {timeline.items.map((item) => (
             <li key={item.year} className="reveal">
               <span className="timeline-year">{item.year}</span>

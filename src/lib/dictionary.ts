@@ -3,13 +3,13 @@ export type Locale = "pt" | "en";
 export const dictionary = {
   pt: {
     skip: "Pular para o conteúdo",
-    concept: "O lado sombrio do código",
+    concept: "Tech Lead · Full Stack · IA",
     switchTo: "Switch to English",
     nav: [
       { href: "#destaques", label: "Destaques" },
       { href: "#dossie", label: "Sobre mim" },
       { href: "#competencias", label: "Competências" },
-      { href: "#campanhas", label: "Campanhas" },
+      { href: "#campanhas", label: "Projetos" },
       { href: "#linha-do-tempo", label: "Trajetória" },
       { href: "#transmissao", label: "Contate-me" },
     ],
@@ -72,10 +72,10 @@ export const dictionary = {
       ],
     },
     campaigns: {
-      eyebrow: "03 · Campanhas",
+      eyebrow: "03 · Projetos",
       title: "Projetos",
-      featured: "Na linha de frente",
-      others: "Outras missões",
+      featured: "Em destaque",
+      others: "Outros projetos",
       repository: "Abrir repositório de",
     },
     timeline: {
@@ -100,17 +100,17 @@ export const dictionary = {
       cv: "Baixar currículo",
       cvFile: "/cv/michael-alves-cv-pt.pdf",
     },
-    footer: "Portfólio pessoal inspirado em Star Wars, sem vínculo com a Lucasfilm ou a Disney.",
+    footer: "Portfólio de Michael Alves · Tech Lead, Full Stack e IA.",
   },
   en: {
     skip: "Skip to content",
-    concept: "The dark side of code",
+    concept: "Tech Lead · Full Stack · AI",
     switchTo: "Mudar para português",
     nav: [
       { href: "#destaques", label: "Highlights" },
       { href: "#dossie", label: "About me" },
       { href: "#competencias", label: "Skills" },
-      { href: "#campanhas", label: "Campaigns" },
+      { href: "#campanhas", label: "Projects" },
       { href: "#linha-do-tempo", label: "Journey" },
       { href: "#transmissao", label: "Contact me" },
     ],
@@ -173,10 +173,10 @@ export const dictionary = {
       ],
     },
     campaigns: {
-      eyebrow: "03 · Campaigns",
+      eyebrow: "03 · Projects",
       title: "Projects",
-      featured: "On the front line",
-      others: "Other missions",
+      featured: "Featured",
+      others: "Other projects",
       repository: "Open repository for",
     },
     timeline: {
@@ -201,7 +201,7 @@ export const dictionary = {
       cv: "Download résumé",
       cvFile: "/cv/michael-alves-cv-en.pdf",
     },
-    footer: "Personal portfolio inspired by Star Wars, not affiliated with Lucasfilm or Disney.",
+    footer: "Portfolio of Michael Alves · Tech Lead, Full Stack and AI.",
   },
 } as const;
 

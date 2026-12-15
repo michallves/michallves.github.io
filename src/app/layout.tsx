@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Michroma } from "next/font/google";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./sections.css";
 
-const display = Michroma({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = IBM_Plex_Sans({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://michallves.github.io"),
@@ -16,19 +17,19 @@ export const metadata: Metadata = {
     siteName: "Michael Alves",
     title: "Michael Alves | Tech Lead, Full Stack e IA",
     description: "Lidero times e construo produtos com IA, do aplicativo ao deploy.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Michael Alves, de camisa preta, sobre fundo escuro com luz vermelha" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Michael Alves, de camisa preta" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
