@@ -683,10 +683,25 @@
   font-family: var(--font-tag);
 }
 
+.contrib {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.contrib-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
 .contrib-grid {
   display: grid;
-  grid-template-columns: repeat(52, 1fr);
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9px, 1fr);
   gap: 2px;
+}
+
+.dossier-grid--solo {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cell {
@@ -729,4 +744,11 @@
 .contrib-legend .cell {
   width: 12px;
   height: 12px;
+}
+
+@media (min-width: 961px) {
+  .contrib-grid {
+    grid-auto-columns: minmax(7px, 1fr);
+    gap: 1px;
+  }
 }

@@ -41,11 +41,9 @@ export function Sections({ text, locale, contributions: contributionData }: Sect
 
       <section id="dossie" className="section">
         <SectionHeader eyebrow={dossier.eyebrow} title={dossier.title} />
-        <div className="dossier-grid">
+        <div className={`dossier-grid${contributionData ? " dossier-grid--solo" : ""}`}>
           <p className="dossier-summary reveal">{dossier.summary}</p>
-          {contributionData ? (
-            <ContributionMap data={contributionData} text={text} locale={locale} />
-          ) : (
+          {!contributionData && (
           <figure className="chart reveal">
             <figcaption>{dossier.chartTitle}</figcaption>
             <ul>
@@ -63,6 +61,7 @@ export function Sections({ text, locale, contributions: contributionData }: Sect
           </figure>
           )}
         </div>
+        {contributionData && <ContributionMap data={contributionData} text={text} locale={locale} />}
         <h3 className="subtitle reveal">{dossier.leadershipTitle}</h3>
         <ul className="leadership">
           {dossier.leadership.map((item) => (
