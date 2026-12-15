@@ -1,5 +1,7 @@
 import { ContactLinks } from "@/components/ContactLinks";
+import { ContributionMap } from "@/components/ContributionMap";
 import { Highlights } from "@/components/Highlights";
+import type { ContributionData } from "@/lib/contributions";
 import type { Dictionary, Locale } from "@/lib/dictionary";
 import { toolIcons } from "@/lib/icons";
 import { contributions, featured, others, type Project } from "@/lib/projects";
@@ -7,6 +9,7 @@ import { contributions, featured, others, type Project } from "@/lib/projects";
 type SectionsProps = {
   text: Dictionary;
   locale: Locale;
+  contributions: ContributionData | null;
 };
 
 function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
@@ -27,7 +30,7 @@ function ProjectName({ project, label }: { project: Project; label: string }) {
   );
 }
 
-export function Sections({ text, locale }: SectionsProps) {
+export function Sections({ text, locale, contributions: contributionData }: SectionsProps) {
   const numberFormat = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
   const highest = Math.max(...contributions.map((entry) => entry.value));
   const { dossier, skills, campaigns, timeline, contact } = text;
@@ -40,6 +43,9 @@ export function Sections({ text, locale }: SectionsProps) {
         <SectionHeader eyebrow={dossier.eyebrow} title={dossier.title} />
         <div className="dossier-grid">
           <p className="dossier-summary reveal">{dossier.summary}</p>
+          {contributionData ? (
+            <ContributionMap data={contributionData} text={text} locale={locale} />
+          ) : (
           <figure className="chart reveal">
             <figcaption>{dossier.chartTitle}</figcaption>
             <ul>
@@ -55,6 +61,7 @@ export function Sections({ text, locale }: SectionsProps) {
             </ul>
             <p className="chart-note">{dossier.chartNote}</p>
           </figure>
+          )}
         </div>
         <h3 className="subtitle reveal">{dossier.leadershipTitle}</h3>
         <ul className="leadership">
