@@ -15,9 +15,28 @@ export type Highlight = {
   imageAlt?: Localized;
   url?: string;
   source?: string;
+  liveUrl?: string;
 };
 
 export const highlights: Highlight[] = [
+  {
+    id: "allapp",
+    kind: "project",
+    date: "2026-12-10",
+    dateLabel: { pt: "2026", en: "2026" },
+    title: { pt: "ALLAPP, gestão com IA para qualquer negócio", en: "ALLAPP, management with AI for any business" },
+    text: {
+      pt: "Startup que construo com Flutter e Firebase: um sistema de gestão com vendas, agenda, vitrine online e a ALL IA, uma assistente que atende pelo WhatsApp e ajuda a equipe.",
+      en: "A startup I build with Flutter and Firebase: a management system with sales, scheduling, an online storefront and ALL IA, an assistant that answers on WhatsApp and helps the team.",
+    },
+    image: "/highlights/allapp.webp",
+    imageAlt: {
+      pt: "Cartaz do ALLAPP com os módulos vendas, agenda, vitrine e WhatsApp, e a assistente ALL IA",
+      en: "ALLAPP poster with the sales, scheduling, storefront and WhatsApp modules, and the ALL IA assistant",
+    },
+    url: "https://www.instagram.com/allsapps/",
+    source: "Instagram",
+  },
   {
     id: "encode-2026",
     kind: "talk",
