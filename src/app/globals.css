@@ -201,9 +201,9 @@ a {
 .hero-portrait {
   position: absolute;
   z-index: 1;
+  top: calc(var(--topbar-h) + 3svh);
   right: clamp(24px, 8vw, 150px);
-  bottom: 0;
-  height: min(78svh, 680px);
+  height: min(80svh, 700px);
   aspect-ratio: 1200 / 1202;
   pointer-events: none;
 }
@@ -214,8 +214,7 @@ a {
   inset: 14% 6% 0;
   z-index: -1;
   border: 3px solid var(--ink);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border-radius: var(--radius);
   background: var(--azul);
   box-shadow: var(--shadow);
 }
