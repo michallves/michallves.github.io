@@ -23,6 +23,7 @@ export const dictionary = {
       { value: "IA no produto e na rotina", label: "IA generativa nos produtos e no fluxo de desenvolvimento do time" },
     ],
     contributions: {
+      title: "Contribuições no GitHub",
       allTime: "contribuições no GitHub desde",
       cellLabel: "contribuições em",
       less: "Menos",
@@ -131,6 +132,7 @@ export const dictionary = {
       { value: "AI in product and routine", label: "generative AI in products and in the team's development flow" },
     ],
     contributions: {
+      title: "GitHub contributions",
       allTime: "GitHub contributions since",
       cellLabel: "contributions on",
       less: "Less",

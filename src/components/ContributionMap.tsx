@@ -7,33 +7,42 @@ type ContributionMapProps = {
   locale: Locale;
 };
 
+type Cell = { count: number; level: number; date: Date };
+
+function flatten(data: ContributionData): Cell[] {
+  const cells: Cell[] = [];
+  for (const entry of data.years) {
+    const firstIndex = entry.weeks[0].findIndex((day) => day !== null);
+    entry.weeks.forEach((week, weekIndex) => {
+      week.forEach((day, dayIndex) => {
+        if (!day) return;
+        const date = new Date(Date.UTC(entry.year, 0, 1 + weekIndex * 7 + dayIndex - firstIndex));
+        cells.push({ count: day[0], level: day[1], date });
+      });
+    });
+  }
+  return cells;
+}
+
 export function ContributionMap({ data, text, locale }: ContributionMapProps) {
-  const numberFormat = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
-  const updated = new Date(data.updatedAt).toLocaleDateString(locale === "pt" ? "pt-BR" : "en-US");
-  const years = [...data.years].reverse();
+  const tag = locale === "pt" ? "pt-BR" : "en-US";
+  const numberFormat = new Intl.NumberFormat(tag);
+  const updated = new Date(data.updatedAt).toLocaleDateString(tag);
+  const cells = flatten(data);
 
   return (
     <figure className="chart contrib reveal">
-      <figcaption>{text.dossier.chartTitle}</figcaption>
-      <div className="contrib-years">
-        {years.map((entry) => (
-          <div key={entry.year} className="contrib-year">
-            <p className="contrib-head">
-              <span>{entry.year}</span>
-              <strong>{numberFormat.format(entry.total)}</strong>
-            </p>
-            <div className="contrib-grid" role="img" aria-label={`${entry.year}: ${numberFormat.format(entry.total)}`}>
-              {entry.weeks.map((week, weekIndex) =>
-                week.map((day, dayIndex) => (
-                  <span
-                    key={`${weekIndex}-${dayIndex}`}
-                    className={day ? `cell level-${day[1]}` : "cell cell--empty"}
-                    title={day ? `${day[0]} ${text.contributions.cellLabel} ${entry.year}` : undefined}
-                  />
-                )),
-              )}
-            </div>
-          </div>
+      <figcaption className="contrib-head">
+        <span>{text.contributions.title}</span>
+        <strong>{numberFormat.format(data.total)}</strong>
+      </figcaption>
+      <div className="contrib-grid" role="img" aria-label={`${text.contributions.title}: ${numberFormat.format(data.total)}`}>
+        {cells.map((cell) => (
+          <span
+            key={cell.date.getTime()}
+            className={`cell level-${cell.level}`}
+            title={`${cell.count} ${text.contributions.cellLabel} ${cell.date.toLocaleDateString(tag, { timeZone: "UTC" })}`}
+          />
         ))}
       </div>
       <div className="contrib-legend" aria-hidden="true">
