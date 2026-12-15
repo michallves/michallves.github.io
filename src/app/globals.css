@@ -216,7 +216,7 @@ a {
   border: 3px solid var(--ink);
   border-bottom: 0;
   border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--amarelo);
+  background: var(--azul);
   box-shadow: var(--shadow);
 }
 
